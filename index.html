@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b12"><title>Bombaz — Simulation Control Center</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">B</div><div><b>bombaz</b><small>SIMULATION CENTER</small></div></div>
+  <div class="nav-label">WORKSPACE</div><a class="nav active" href="#overview">▦ <span>Overview</span></a><a class="nav" href="#activity">◷ <span>Activity logs</span></a><a class="nav" href="#settings">⚙ <span>Settings</span></a>
+  <div class="side-bottom"><div class="safe"><span class="dot"></span><div><b>Offline simulation</b><small>No external requests</small></div></div><small class="version">BOMBAZ · v1.1</small></div>
+</aside>
+<main class="main" id="overview">
+<header class="topbar"><div><span class="eyebrow">WORKSPACE / OVERVIEW</span><h1>Control center</h1><p>Run and monitor safe, browser-only demo jobs.</p></div><div class="profile"><div class="avatar">A</div><div><b>Administrator</b><small>Local session</small></div></div></header>
+<section class="notice"><span class="notice-icon">ⓘ</span><div><b>Safe simulation only</b><p>This app does not contact websites, send messages, use phone numbers, or solve/bypass CAPTCHAs. Target names below are labels for local demo jobs only.</p></div></section>
+<section class="stats">
+<article class="stat"><span>SIMULATED EVENTS</span><strong id="total">0</strong><small>Current session</small></article>
+<article class="stat"><span>SESSION DURATION</span><strong id="duration">00:00</strong><small>Since last start</small></article>
+<article class="stat"><span>JOBS REMAINING</span><strong id="queue">0</strong><small>Local demo queue</small></article>
+<article class="stat"><span>SYSTEM STATUS</span><strong class="status" id="statusText">Idle</strong><small><i class="dot" id="statusDot"></i> <span id="statusSub">Ready to simulate</span></small></article>
+</section>
+<section class="grid">
+<article class="panel controls">
+<div class="panel-head"><div><span class="eyebrow">JOB QUEUE</span><h2>Simulation controls</h2></div><span class="pill" id="statePill">● IDLE</span></div>
+<label for="demoInput">Demo jobs <span>One harmless label per line</span></label>
+<textarea id="demoInput" placeholder="Demo target A&#10;Demo target B&#10;Demo target C"></textarea>
+<div class="upload-row"><label class="upload" for="fileInput">＋ Import .txt file</label><input id="fileInput" type="file" accept=".txt,text/plain"><span id="fileName">No file selected</span></div>
+<div class="actions"><button class="btn primary" id="startBtn">▶ Start</button><button class="btn secondary" id="pauseBtn" disabled>Ⅱ Pause</button><button class="btn danger" id="stopBtn" disabled>■ Stop all</button></div>
+<div class="progress-wrap"><div><span>Overall progress</span><b id="progressLabel">0%</b></div><div class="track"><div id="progress" class="progress"></div></div></div>
+<p class="hint">Stop all cancels the active local simulation and clears the remaining queue.</p>
+</article>
+<article class="panel activity" id="activity">
+<div class="panel-head"><div><span class="eyebrow">LIVE FEED</span><h2>Recent activity</h2></div><button class="text-btn" id="clearBtn">Clear logs</button></div>
+<div class="log-list" id="logs"><div class="empty"><div>◷</div><b>No activity yet</b><span>Start a simulation to see local events.</span></div></div>
+</article>
+</section>
+<section class="panel settings" id="settings">
+<div class="panel-head"><div><span class="eyebrow">PREFERENCES</span><h2>Simulation settings</h2></div></div>
+<div class="setting-row"><div><b>Event interval</b><small>Delay between local demo events</small></div><select id="interval"><option value="500">Fast · 0.5 seconds</option><option value="1200" selected>Normal · 1.2 seconds</option><option value="2500">Slow · 2.5 seconds</option></select></div>
+<div class="setting-row"><div><b>Browser notifications</b><small>Notify when the simulation finishes</small></div><label class="switch"><input type="checkbox" id="notifications"><span></span></label></div>
+</section>
+<footer>Bombaz Simulation Dashboard <span>Safe local demo · no network activity</span></footer>
+</main></div><script src="app.js"></script></body></html>
